@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "macOS 27 玻璃主题",
-    "description": "用 macOS 27 的液态玻璃风格重绘 DeepSeek Harness：低饱和渐变背景、悬浮毛玻璃面板、大圆角卡片、柔和投影，以及系统蓝 #0071e3 的 Apple 蓝色用户气泡。",
+    "description": "用 macOS 27 的液态玻璃风格重绘 DeepSeek Harness，并内置「我的插件」工作台：在侧边栏查看、安装、启停、更新与卸载当前 profile 的已装插件。",
     "detail": "docs/DETAIL.md"
   }
 }

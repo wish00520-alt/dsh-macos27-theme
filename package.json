@@ -1,7 +1,7 @@
 {
   "name": "dsh-macos27-theme",
-  "version": "1.0.0",
-  "description": "macOS 27 Liquid Glass visual theme for DeepSeek Harness",
+  "version": "2.0.0",
+  "description": "macOS 27 Liquid Glass visual theme for DeepSeek Harness, bundled with the My Plugins workbench",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -14,13 +14,16 @@
     "client.js",
     "theme.css",
     "build.mjs",
+    "src",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
     "icon.svg",
     "assets",
+    "screenshots.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "preview"
   ],
   "license": "MIT",
   "author": "wish00520-alt",
@@ -50,8 +53,14 @@
       "platform": "web",
       "immediately": true,
       "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-theme"
       ]
     }
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
   }
 }

@@ -761,11 +761,6 @@ select {
   line-height: 34px;
 }
 
-.w6M7KW_pageIntro {
-  font-size: 13.5px;
-  color: var(--dsw-alias-label-secondary);
-}
-
 .w6M7KW_cards {
   gap: 8px;
 }
@@ -1132,4 +1127,268 @@ body[data-ds-dark-theme] {
   .PIRFFq_centerCol {
     border-radius: 0;
   }
+}
+
+/* --------------------------------------------------------------------------
+   13. DSH 0.4.0 — built-in Plugins page ("我的" workspace, page tabs, detail)
+   -------------------------------------------------------------------------- */
+
+/* The new plugin page's sticky header paints the solid base colour; keep the
+   frosted glass and let the ambient backdrop show through. */
+.w6M7KW_page {
+  background: transparent;
+}
+
+.w6M7KW_pageBody > .w6M7KW_pageBar.w6M7KW_pageBarWorkspace {
+  background: rgba(251, 252, 255, 0.58) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-bottom: 0.5px solid var(--apple-hairline) !important;
+}
+
+body[data-ds-dark-theme] .w6M7KW_pageBody > .w6M7KW_pageBar.w6M7KW_pageBarWorkspace {
+  background: rgba(27, 30, 40, 0.70) !important;
+}
+
+/* Page-level tabs ("我的 / 插件市场"): Apple segmented control. */
+.w6M7KW_pageTabList,
+.w6M7KW_pageBarWorkspace .w6M7KW_pageTabList {
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  height: auto;
+  min-height: 0;
+  margin-inline: 0;
+  padding: 2px;
+  border-radius: 11px;
+  background: rgba(118, 118, 128, 0.13);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+body[data-ds-dark-theme] .w6M7KW_pageTabList,
+body[data-ds-dark-theme] .w6M7KW_pageBarWorkspace .w6M7KW_pageTabList {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+.w6M7KW_pageTabList button[role="tab"],
+.w6M7KW_pageBarWorkspace .w6M7KW_pageTabList button[role="tab"] {
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 4px 14px;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.w6M7KW_pageTabList button[role="tab"]:hover,
+.w6M7KW_pageBarWorkspace .w6M7KW_pageTabList button[role="tab"]:hover {
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--dsw-alias-label-primary);
+}
+
+.w6M7KW_pageTabList button[role="tab"][aria-selected="true"],
+.w6M7KW_pageBarWorkspace .w6M7KW_pageTabList button[role="tab"][aria-selected="true"] {
+  border-bottom-color: transparent;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d1d1f;
+  font-weight: 500;
+  box-shadow:
+    0 0.5px 1px rgba(0, 0, 0, 0.08),
+    0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+body[data-ds-dark-theme] .w6M7KW_pageTabList button[role="tab"]:hover,
+body[data-ds-dark-theme] .w6M7KW_pageBarWorkspace .w6M7KW_pageTabList button[role="tab"]:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+body[data-ds-dark-theme] .w6M7KW_pageTabList button[role="tab"][aria-selected="true"],
+body[data-ds-dark-theme] .w6M7KW_pageBarWorkspace .w6M7KW_pageTabList button[role="tab"][aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.w6M7KW_pageBarWorkspace .w6M7KW_pageTabList button[role="tab"][aria-selected="true"]::after,
+.w6M7KW_pageTabList button[role="tab"][aria-selected="true"]::after {
+  display: none;
+  content: none;
+}
+
+/* "我的" workspace navigation: same quiet blue selection as the sidebar. */
+.unf3SW_navigationShell {
+  border-inline-end: 0.5px solid var(--apple-hairline);
+}
+
+.unf3SW_heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.unf3SW_searchField {
+  border: 0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 0.5px var(--apple-hairline);
+}
+
+body[data-ds-dark-theme] .unf3SW_searchField {
+  background: rgba(32, 35, 45, 0.50);
+}
+
+.unf3SW_entry {
+  border-radius: 11px;
+  min-height: 34px;
+  font-weight: 450;
+}
+
+.unf3SW_entry[aria-current="page"] {
+  background-color: rgba(0, 113, 227, 0.10);
+  color: #0062d6;
+  font-weight: 500;
+}
+
+body[data-ds-dark-theme] .unf3SW_entry[aria-current="page"] {
+  background-color: rgba(41, 151, 255, 0.16);
+  color: #8fc5ff;
+}
+
+@media (hover: hover) {
+  .unf3SW_entryRow:hover .unf3SW_entry {
+    background-color: rgba(0, 113, 227, 0.07);
+  }
+
+  body[data-ds-dark-theme] .unf3SW_entryRow:hover .unf3SW_entry {
+    background-color: rgba(41, 151, 255, 0.12);
+  }
+}
+
+/* Compact (narrow) workspace bar in the "我的" plugin list. */
+.unf3SW_mobileBar,
+.unf3SW_navigation[data-mobile] .unf3SW_searchHeader {
+  background: rgba(251, 252, 255, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+body[data-ds-dark-theme] .unf3SW_mobileBar,
+body[data-ds-dark-theme] .unf3SW_navigation[data-mobile] .unf3SW_searchHeader {
+  background: rgba(27, 30, 40, 0.78);
+}
+
+/* Detail tabs (设置 / 概述 / 版本信息) & plugin detail header. */
+._1XORq_sectionNavigation {
+  border-bottom: 0;
+  margin-top: 44px;
+}
+
+._1XORq_tabs {
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  height: auto;
+  padding: 2px;
+  border-radius: 11px;
+  background: rgba(118, 118, 128, 0.13);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+body[data-ds-dark-theme] ._1XORq_tabs {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+}
+
+._1XORq_tabs button {
+  height: 28px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+._1XORq_tabs button:hover {
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--dsw-alias-label-primary);
+}
+
+._1XORq_tabs button[aria-selected="true"] {
+  border-bottom-color: transparent;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d1d1f;
+  font-weight: 500;
+  box-shadow:
+    0 0.5px 1px rgba(0, 0, 0, 0.08),
+    0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+body[data-ds-dark-theme] ._1XORq_tabs button:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+body[data-ds-dark-theme] ._1XORq_tabs button[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+._1XORq_icon {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.06),
+    0 4px 12px rgba(16, 24, 40, 0.06);
+}
+
+body[data-ds-dark-theme] ._1XORq_icon {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+._1XORq_icon:after {
+  border-color: var(--apple-hairline);
+}
+
+._1XORq_headingRow h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Glass cards inside the 0.4.0 plugin page (install guide, version panel,
+   preview stage). */
+.w6M7KW_guide,
+.w6M7KW_versionPanel,
+._1XORq_previewStage {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.62),
+    0 0 0 0.5px rgba(60, 60, 67, 0.08),
+    0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+body[data-ds-dark-theme] .w6M7KW_guide,
+body[data-ds-dark-theme] .w6M7KW_versionPanel,
+body[data-ds-dark-theme] ._1XORq_previewStage {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.07),
+    0 0 0 0.5px rgba(0, 0, 0, 0.3);
 }

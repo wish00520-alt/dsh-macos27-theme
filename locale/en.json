@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "macOS 27 glass theme",
-    "description": "Restyles DeepSeek Harness with a macOS 27 Liquid Glass look: a soft low-saturation gradient, frosted floating panes, large rounded cards, gentle shadows and Apple-blue user bubbles.",
+    "description": "Restyles DeepSeek Harness with a macOS 27 Liquid Glass look and bundles the My Plugins workbench to view, install, enable, update and remove the profile's plugins from the sidebar.",
     "detail": "docs/DETAIL.md"
   }
 }
