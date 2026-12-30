@@ -1,6 +1,6 @@
 {
   "name": "dsh-macos27-theme",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "macOS 27 Liquid Glass visual theme for DeepSeek Harness, bundled with the My Plugins workbench",
   "type": "module",
   "exports": {

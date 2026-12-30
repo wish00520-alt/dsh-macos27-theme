@@ -1392,3 +1392,27 @@ body[data-ds-dark-theme] ._1XORq_previewStage {
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.07),
     0 0 0 0.5px rgba(0, 0, 0, 0.3);
 }
+
+/* --------------------------------------------------------------------------
+   14. Answered AskUserQuestion batches
+   The answered question batch (dsh-client-ui-user-questions) reuses the blue
+   user message bubble, but its labels keep the muted on-surface text tokens
+   (--dsw-alias-label-secondary / -tertiary). On the system-blue bubble those
+   dark grays became unreadable. Put the whole batch back on white type with
+   a clear hierarchy: question/header are softer white, the chosen answer is
+   full white. The row wrapper is keyed by a stable data attribute so the
+   rule keeps working if the CSS-module hash changes in a later DSH release.
+   -------------------------------------------------------------------------- */
+[data-question-reply] .ktNy9a_bubble .RZvdfa_question,
+[data-question-reply] .ktNy9a_bubble .RZvdfa_text {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+[data-question-reply] .ktNy9a_bubble .RZvdfa_header {
+  color: rgba(255, 255, 255, 0.70);
+}
+
+[data-question-reply] .ktNy9a_bubble .RZvdfa_answer {
+  color: #fff;
+  font-weight: 500;
+}
